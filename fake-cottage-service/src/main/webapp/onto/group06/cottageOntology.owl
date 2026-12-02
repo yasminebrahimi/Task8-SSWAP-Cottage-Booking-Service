@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://jyu.fi/ties4520/cottage#"
+     xml:base="http://jyu.fi/ties4520/cottage"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#">
+  <owl:Ontology rdf:about="http://localhost:8080/cottage-booking/onto/cottageOntology.owl">
+    <rdfs:label>Cottage Booking Domain Ontology</rdfs:label>
+    <rdfs:comment>Domain vocabulary for cottages, booking requirements, locations and booked periods.</rdfs:comment>
+  </owl:Ontology>
+  <owl:Class rdf:about="#Cottage"><rdfs:label>Cottage</rdfs:label></owl:Class>
+  <owl:Class rdf:about="#Booking"><rdfs:label>Booking</rdfs:label></owl:Class>
+  <owl:DatatypeProperty rdf:about="#name"><rdfs:domain rdf:resource="#Cottage"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#address"><rdfs:domain rdf:resource="#Cottage"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#image"><rdfs:domain rdf:resource="#Cottage"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#anyURI"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#capacity"><rdfs:domain rdf:resource="#Cottage"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#bedrooms"><rdfs:domain rdf:resource="#Cottage"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#lakeDistance"><rdfs:domain rdf:resource="#Cottage"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#nearestCity"><rdfs:domain rdf:resource="#Cottage"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#cityDistance"><rdfs:domain rdf:resource="#Cottage"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/></owl:DatatypeProperty>
+  <owl:ObjectProperty rdf:about="#hasBooking"><rdfs:domain rdf:resource="#Cottage"/><rdfs:range rdf:resource="#Booking"/></owl:ObjectProperty>
+  <owl:DatatypeProperty rdf:about="#bookedFrom"><rdfs:domain rdf:resource="#Booking"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/></owl:DatatypeProperty>
+  <owl:DatatypeProperty rdf:about="#bookedTo"><rdfs:domain rdf:resource="#Booking"/><rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/></owl:DatatypeProperty>
+</rdf:RDF>

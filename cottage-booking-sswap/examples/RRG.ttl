@@ -1,0 +1,66 @@
+@prefix sswap: <http://sswapmeet.sswap.info/sswap/> .
+@prefix b:     <http://localhost:8080/cottage-booking-sswap/onto/booking.owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix svc:   <http://localhost:8080/cottage-booking-sswap/> .
+
+# RRG: the service response (the RIG plus the matching booking suggestions)
+svc:CottageBookingService a sswap:Resource ;
+    sswap:name "Cottage booking service" ;
+    sswap:oneLineDescription "Returns booking suggestions for cottages that meet the request requirements." ;
+    sswap:providedBy svc:provider ;
+    sswap:operatesOn [
+        a sswap:Graph ;
+        sswap:hasMapping [
+            a sswap:Subject , b:BookingRequest ;
+            b:bookerName "Yasmin Ebrahimi" ;
+            b:requiredPlaces "4"^^xsd:integer ;
+            b:requiredBedrooms "2"^^xsd:integer ;
+            b:maxDistanceFromLake "50"^^xsd:integer ;
+            b:requiredCity "Savonlinna" ;
+            b:maxDistanceToCity "10"^^xsd:integer ;
+            b:requiredDays "3"^^xsd:integer ;
+            b:startingDay "15.12.2026" ;
+            b:maxStartShift "1"^^xsd:integer ;
+            sswap:mapsTo
+            [ a sswap:Object , b:BookingSuggestion ;
+                b:bookerName "Yasmin Ebrahimi" ;
+                b:bookingNumber "BK-1001" ;
+                b:cottageAddress "Kuokkalantie 1160, 58170 Enonkoski, Finland" ;
+                b:cottageImage "http://localhost:8080/cottage-booking/images/cottage1.jpg"^^xsd:anyURI ;
+                b:actualCapacity "4"^^xsd:integer ;
+                b:actualBedrooms "2"^^xsd:integer ;
+                b:actualDistanceFromLake "30"^^xsd:integer ;
+                b:nearestCityName "Savonlinna" ;
+                b:actualDistanceToCity "6"^^xsd:integer ;
+                b:bookingStart "14.12.2026" ;
+                b:bookingEnd "16.12.2026" ;
+                b:suggestedCottage <http://localhost:8080/cottage-booking/data/cottages.ttl#Cottage1> ] ,
+            [ a sswap:Object , b:BookingSuggestion ;
+                b:bookerName "Yasmin Ebrahimi" ;
+                b:bookingNumber "BK-1002" ;
+                b:cottageAddress "Kuokkalantie 1160, 58170 Enonkoski, Finland" ;
+                b:cottageImage "http://localhost:8080/cottage-booking/images/cottage1.jpg"^^xsd:anyURI ;
+                b:actualCapacity "4"^^xsd:integer ;
+                b:actualBedrooms "2"^^xsd:integer ;
+                b:actualDistanceFromLake "30"^^xsd:integer ;
+                b:nearestCityName "Savonlinna" ;
+                b:actualDistanceToCity "6"^^xsd:integer ;
+                b:bookingStart "15.12.2026" ;
+                b:bookingEnd "17.12.2026" ;
+                b:suggestedCottage <http://localhost:8080/cottage-booking/data/cottages.ttl#Cottage1> ] ,
+            [ a sswap:Object , b:BookingSuggestion ;
+                b:bookerName "Yasmin Ebrahimi" ;
+                b:bookingNumber "BK-1003" ;
+                b:cottageAddress "Kuokkalantie 1160, 58170 Enonkoski, Finland" ;
+                b:cottageImage "http://localhost:8080/cottage-booking/images/cottage1.jpg"^^xsd:anyURI ;
+                b:actualCapacity "4"^^xsd:integer ;
+                b:actualBedrooms "2"^^xsd:integer ;
+                b:actualDistanceFromLake "30"^^xsd:integer ;
+                b:nearestCityName "Savonlinna" ;
+                b:actualDistanceToCity "6"^^xsd:integer ;
+                b:bookingStart "16.12.2026" ;
+                b:bookingEnd "18.12.2026" ;
+                b:suggestedCottage <http://localhost:8080/cottage-booking/data/cottages.ttl#Cottage1> ]
+        ]
+    ] .

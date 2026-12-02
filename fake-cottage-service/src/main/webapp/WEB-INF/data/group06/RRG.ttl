@@ -1,0 +1,150 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix sswap: <http://sswapmeet.sswap.info/sswap/> .
+@prefix cb:    <http://jyu.fi/ties4520/cottage#> .
+@prefix svc:   <http://jyu.fi/ties4520/cottage-service#> .
+
+# Example Resource Response Graph (RRG).
+# Illustrative successful response for the sample request in example-RIG.ttl.
+# Booking identifiers are example identifiers, not confirmed reservations.
+<http://localhost:8080/cottage-booking/sswap/cottage-booking>
+    a sswap:Resource ;
+    sswap:providedBy <http://localhost:8080/cottage-booking/sswap/provider> ;
+    sswap:operatesOn [
+        a sswap:Graph ;
+        sswap:hasMapping [
+            a sswap:Subject, svc:CottageSearchRequest ;
+            svc:bookerName "Alex" ;
+            svc:people "2"^^xsd:positiveInteger ;
+            svc:requiredBedrooms "1"^^xsd:positiveInteger ;
+            svc:maxLakeDistance "1000"^^xsd:nonNegativeInteger ;
+            svc:city "Jyväskylä" ;
+            svc:maxCityDistance "100"^^xsd:nonNegativeInteger ;
+            svc:days "3"^^xsd:positiveInteger ;
+            svc:startDate "20.06.2027" ;
+            svc:shiftDays "2"^^xsd:nonNegativeInteger ;
+            sswap:mapsTo [
+                a sswap:Object, svc:CottageSearchResponse ;
+                svc:hasSuggestion [
+                    a svc:CottageSuggestion ;
+                    svc:suggestionBookerName "Alex" ;
+                    svc:bookingNumber "CB-EXAMPLE-0001" ;
+                    svc:suggestedCottage cb:cottage1 ;
+                    svc:suggestedStartDate "2027-06-18"^^xsd:date ;
+                    svc:suggestedEndDate "2027-06-20"^^xsd:date
+                ] ;
+                svc:hasSuggestion [
+                    a svc:CottageSuggestion ;
+                    svc:suggestionBookerName "Alex" ;
+                    svc:bookingNumber "CB-EXAMPLE-0002" ;
+                    svc:suggestedCottage cb:cottage1 ;
+                    svc:suggestedStartDate "2027-06-19"^^xsd:date ;
+                    svc:suggestedEndDate "2027-06-21"^^xsd:date
+                ] ;
+                svc:hasSuggestion [
+                    a svc:CottageSuggestion ;
+                    svc:suggestionBookerName "Alex" ;
+                    svc:bookingNumber "CB-EXAMPLE-0003" ;
+                    svc:suggestedCottage cb:cottage1 ;
+                    svc:suggestedStartDate "2027-06-20"^^xsd:date ;
+                    svc:suggestedEndDate "2027-06-22"^^xsd:date
+                ] ;
+                svc:hasSuggestion [
+                    a svc:CottageSuggestion ;
+                    svc:suggestionBookerName "Alex" ;
+                    svc:bookingNumber "CB-EXAMPLE-0004" ;
+                    svc:suggestedCottage cb:cottage1 ;
+                    svc:suggestedStartDate "2027-06-21"^^xsd:date ;
+                    svc:suggestedEndDate "2027-06-23"^^xsd:date
+                ] ;
+                svc:hasSuggestion [
+                    a svc:CottageSuggestion ;
+                    svc:suggestionBookerName "Alex" ;
+                    svc:bookingNumber "CB-EXAMPLE-0005" ;
+                    svc:suggestedCottage cb:cottage1 ;
+                    svc:suggestedStartDate "2027-06-22"^^xsd:date ;
+                    svc:suggestedEndDate "2027-06-24"^^xsd:date
+                ] ;
+                svc:hasSuggestion [
+                    a svc:CottageSuggestion ;
+                    svc:suggestionBookerName "Alex" ;
+                    svc:bookingNumber "CB-EXAMPLE-0006" ;
+                    svc:suggestedCottage cb:cottage6 ;
+                    svc:suggestedStartDate "2027-06-18"^^xsd:date ;
+                    svc:suggestedEndDate "2027-06-20"^^xsd:date
+                ] ;
+                svc:hasSuggestion [
+                    a svc:CottageSuggestion ;
+                    svc:suggestionBookerName "Alex" ;
+                    svc:bookingNumber "CB-EXAMPLE-0007" ;
+                    svc:suggestedCottage cb:cottage6 ;
+                    svc:suggestedStartDate "2027-06-19"^^xsd:date ;
+                    svc:suggestedEndDate "2027-06-21"^^xsd:date
+                ] ;
+                svc:hasSuggestion [
+                    a svc:CottageSuggestion ;
+                    svc:suggestionBookerName "Alex" ;
+                    svc:bookingNumber "CB-EXAMPLE-0008" ;
+                    svc:suggestedCottage cb:cottage6 ;
+                    svc:suggestedStartDate "2027-06-20"^^xsd:date ;
+                    svc:suggestedEndDate "2027-06-22"^^xsd:date
+                ] ;
+                svc:hasSuggestion [
+                    a svc:CottageSuggestion ;
+                    svc:suggestionBookerName "Alex" ;
+                    svc:bookingNumber "CB-EXAMPLE-0009" ;
+                    svc:suggestedCottage cb:cottage6 ;
+                    svc:suggestedStartDate "2027-06-21"^^xsd:date ;
+                    svc:suggestedEndDate "2027-06-23"^^xsd:date
+                ] ;
+                svc:hasSuggestion [
+                    a svc:CottageSuggestion ;
+                    svc:suggestionBookerName "Alex" ;
+                    svc:bookingNumber "CB-EXAMPLE-0010" ;
+                    svc:suggestedCottage cb:cottage6 ;
+                    svc:suggestedStartDate "2027-06-22"^^xsd:date ;
+                    svc:suggestedEndDate "2027-06-24"^^xsd:date
+                ]
+            ]
+        ]
+    ] .
+
+<http://localhost:8080/cottage-booking/sswap/provider>
+    a sswap:Provider ;
+    sswap:name "TIES 4520 Cottage Booking project team" .
+
+# ============================================================
+# COMPLETE COTTAGE INSTANCE INFORMATION
+# ============================================================
+
+# Cottage 1: Lakeview Cottage
+
+cb:cottage1 a cb:Cottage ;
+    cb:name "Lakeview Cottage" ;
+    cb:address "Rantatie 12, Jyväskylä, Finland" ;
+    cb:image "https://images.unsplash.com/photo-1449158743715-0a90bb6d2d83?w=900" ;
+    cb:capacity 6 ;
+    cb:bedrooms 3 ;
+    cb:lakeDistance 80 ;
+    cb:nearestCity "Jyväskylä" ;
+    cb:cityDistance 12 ;
+    cb:hasBooking cb:c1booking1 .
+
+# Existing booking information for Cottage 1
+
+cb:c1booking1
+    cb:bookedFrom "2027-06-10" ;
+    cb:bookedTo "2027-06-14" .
+
+# Cottage 6: Quiet Birch Cottage
+
+cb:cottage6 a cb:Cottage ;
+    cb:name "Quiet Birch Cottage" ;
+    cb:address "Koivurannantie 6, Jyväskylä, Finland" ;
+    cb:image "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900" ;
+    cb:capacity 2 ;
+    cb:bedrooms 1 ;
+    cb:lakeDistance 900 ;
+    cb:nearestCity "Jyväskylä" ;
+    cb:cityDistance 9 .
+

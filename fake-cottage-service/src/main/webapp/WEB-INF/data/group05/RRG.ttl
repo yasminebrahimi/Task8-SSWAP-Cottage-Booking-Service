@@ -1,0 +1,45 @@
+@prefix sswap: <http://sswapmeet.sswap.info/sswap/> .
+@prefix cb: <http://localhost:8080/cottage-booking/ontology/cottage-service.ttl#> .
+@prefix cottage: <http://localhost:8080/cottage-booking/ontology/cottage.owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://localhost:8080/cottage-booking/sswap/cottage-booking>
+    a sswap:Resource ;
+    sswap:operatesOn [
+        a sswap:Graph ;
+        sswap:hasMapping [
+            a sswap:Subject, cb:CottageSearchRequest ;
+
+            cb:bookerName "Aku Ankka" ;
+            cb:people "5"^^xsd:integer ;
+            cb:bedrooms "2"^^xsd:integer ;
+            cb:maxLakeDistance "567"^^xsd:integer ;
+            cb:city "Jyväskylä" ;
+            cb:maxCityDistance "6789"^^xsd:integer ;
+            cb:days "7"^^xsd:integer ;
+            cb:preferredStartDate "2027-06-20"^^xsd:date ;
+            cb:maxShift "3"^^xsd:integer ;
+
+            sswap:mapsTo [
+                a sswap:Object, cb:CottageSearchResponse ;
+
+                cb:hasSuggestion [
+                    a cb:BookingSuggestion ;
+
+                    cb:forCottage cottage:cottage001 ;
+                    cb:suggestionBookerName "Aku Ankka" ;
+                    cb:bookingNumber "EXAMPLE01" ;
+                    cb:suggestionAddress "Mökintie 67, Jyväskylä" ;
+                    cb:suggestionImageURL
+                        <https://images.unsplash.com/photo-1595877244574-e90ce41ce089?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D> ;
+                    cb:suggestionCapacity "6"^^xsd:integer ;
+                    cb:suggestionBedroomCount "3"^^xsd:integer ;
+                    cb:suggestionDistanceToLake "150"^^xsd:integer ;
+                    cb:suggestionCity "Jyväskylä" ;
+                    cb:suggestionDistanceToCity "5000"^^xsd:integer ;
+                    cb:bookingStartDate "2027-06-20"^^xsd:date ;
+                    cb:bookingEndDate "2027-06-27"^^xsd:date
+                ]
+            ]
+        ]
+    ] .

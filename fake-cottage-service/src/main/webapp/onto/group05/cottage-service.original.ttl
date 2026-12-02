@@ -1,0 +1,136 @@
+@prefix cb: <http://localhost:8080/cottage-booking/ontology/cottage-service.ttl#> .
+@prefix cottage: <http://localhost:8080/cottage-booking/ontology/cottage.owl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://localhost:8080/cottage-booking/ontology/cottage-service.ttl>
+    a owl:Ontology ;
+    rdfs:label "Cottage Booking Service Ontology" ;
+    owl:imports
+        <http://localhost:8080/cottage-booking/ontology/cottage.owl> .
+
+
+cb:CottageSearchRequest
+    a owl:Class ;
+    rdfs:label "Cottage search request" ;
+
+cb:bookerName
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:CottageSearchRequest ;
+    rdfs:range xsd:string .
+
+cb:people
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:CottageSearchRequest ;
+    rdfs:range xsd:integer .
+
+cb:bedrooms
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:CottageSearchRequest ;
+    rdfs:range xsd:integer .
+
+cb:maxLakeDistance
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:CottageSearchRequest ;
+    rdfs:range xsd:integer .
+
+cb:city
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:CottageSearchRequest ;
+    rdfs:range xsd:string .
+
+cb:maxCityDistance
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:CottageSearchRequest ;
+    rdfs:range xsd:integer .
+
+cb:days
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:CottageSearchRequest ;
+    rdfs:range xsd:integer .
+
+cb:preferredStartDate
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:CottageSearchRequest ;
+    rdfs:range xsd:date .
+
+cb:maxShift
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:CottageSearchRequest ;
+    rdfs:range xsd:integer .
+
+
+cb:CottageSearchResponse
+    a owl:Class ;
+    rdfs:label "Cottage search response" ;
+
+cb:BookingSuggestion
+    a owl:Class ;
+    rdfs:label "Booking suggestion" ;
+
+cb:hasSuggestion
+    a owl:ObjectProperty ;
+    rdfs:domain cb:CottageSearchResponse ;
+    rdfs:range cb:BookingSuggestion .
+
+cb:forCottage
+    a owl:ObjectProperty ;
+    rdfs:domain cb:BookingSuggestion ;
+    rdfs:range cottage:Cottage .
+
+cb:suggestionBookerName
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:BookingSuggestion ;
+    rdfs:range xsd:string .
+
+cb:bookingNumber
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:BookingSuggestion ;
+    rdfs:range xsd:string .
+
+cb:suggestionAddress
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:BookingSuggestion ;
+    rdfs:range xsd:string .
+
+cb:suggestionImageURL
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:BookingSuggestion ;
+    rdfs:range xsd:anyURI .
+
+cb:suggestionCapacity
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:BookingSuggestion ;
+    rdfs:range xsd:integer .
+
+cb:suggestionBedroomCount
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:BookingSuggestion ;
+    rdfs:range xsd:integer .
+
+cb:suggestionDistanceToLake
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:BookingSuggestion ;
+    rdfs:range xsd:integer .
+
+cb:suggestionCity
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:BookingSuggestion ;
+    rdfs:range xsd:string .
+
+cb:suggestionDistanceToCity
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:BookingSuggestion ;
+    rdfs:range xsd:integer .
+
+cb:bookingStartDate
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:BookingSuggestion ;
+    rdfs:range xsd:date .
+
+cb:bookingEndDate
+    a owl:DatatypeProperty ;
+    rdfs:domain cb:BookingSuggestion ;
+    rdfs:range xsd:date .

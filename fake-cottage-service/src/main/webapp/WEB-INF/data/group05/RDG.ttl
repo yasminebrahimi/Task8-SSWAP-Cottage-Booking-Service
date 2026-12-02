@@ -1,0 +1,23 @@
+@prefix sswap: <http://sswapmeet.sswap.info/sswap/> .
+@prefix cb: <http://localhost:8080/cottage-booking/ontology/cottage-service.ttl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://localhost:8080/cottage-booking/sswap/cottage-booking>
+    a sswap:Resource ;
+    sswap:name "Cottage booking service" ;
+    sswap:providedBy
+        <http://localhost:8080/cottage-booking/sswap/provider> ;
+    sswap:operatesOn [
+        a sswap:Graph ;
+        sswap:hasMapping [
+            a sswap:Subject, cb:CottageSearchRequest ;
+            sswap:mapsTo [
+                a sswap:Object, cb:CottageSearchResponse
+            ]
+        ]
+    ] .
+
+<http://localhost:8080/cottage-booking/sswap/provider>
+    a sswap:Provider ;
+    rdfs:label "Cottage booking service provider" .

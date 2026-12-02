@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fake remote Cottage booking services (Group 05, Group 06)</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:780px;margin:40px auto;padding:0 20px;color:#20352c;line-height:1.55}
+code{background:#eef3ee;padding:2px 6px;border-radius:5px}
+a{color:#245c43} li{margin:4px 0} h2{margin-top:28px}
+</style>
+</head>
+<body>
+<h1>Fake remote "Cottage booking" services</h1>
+<p>Imitate the SSWAP Cottage booking services of other teams (TIES4520, Task 8), so that our
+Mediator can be tested against different domain ontologies. Each one follows the SSWAP logic:
+<code>GET</code> returns the team's RDG, <code>POST</code> (a RIG) returns the team's example RRG.</p>
+
+<h2>Group 06 (Manikandan)</h2>
+<ul>
+  <li>Service URL: <code>http://localhost:8080/fake-cottage-service/group06/CottageBookingService</code>
+      (<a href="group06/CottageBookingService">RDG</a>, <a href="group06/CottageBookingService?lastRig">last RIG received</a>)</li>
+  <li>Ontologies: <a href="onto/group06/cottageServiceOntology.owl">cottageServiceOntology.owl</a>,
+      <a href="onto/group06/cottageOntology.owl">cottageOntology.owl</a></li>
+</ul>
+
+<h2>Group 05 (Korpela)</h2>
+<ul>
+  <li>Service URL: <code>http://localhost:8080/fake-cottage-service/group05/CottageBookingService</code>
+      (<a href="group05/CottageBookingService">RDG</a>, <a href="group05/CottageBookingService?lastRig">last RIG received</a>)</li>
+  <li>Ontologies: <a href="onto/group05/cottage-service.ttl">cottage-service.ttl</a>,
+      <a href="onto/group05/cottage.owl">cottage.owl</a></li>
+  <li>Note: the original <a href="onto/group05/cottage-service.original.ttl">cottage-service.ttl</a> has three Turtle syntax
+      errors (class definitions ending with ";" instead of "."), so no RDF parser can read it. The served copy only fixes those three characters.</li>
+</ul>
+
+<p>Like any fake service, each always returns the same example RRG, whatever the request values are.</p>
+</body>
+</html>

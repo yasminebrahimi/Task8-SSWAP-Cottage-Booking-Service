@@ -1,0 +1,15 @@
+services:
+  cottage-booking:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: cottage-booking
+    ports:
+      - "8080:8080"
+
+    # Task 8: every confirmed alignment is saved here as <service>.json and <service>.rdf
+    volumes:
+      - ./alignments:/usr/local/tomcat/alignments
+      
+    restart: unless-stopped

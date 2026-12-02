@@ -1,0 +1,26 @@
+@prefix sswap: <http://sswapmeet.sswap.info/sswap/> .
+@prefix cb: <http://localhost:8080/cottage-booking/ontology/cottage-service.ttl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://localhost:8080/cottage-booking/sswap/cottage-booking>
+    a sswap:Resource ;
+    sswap:operatesOn [
+        a sswap:Graph ;
+        sswap:hasMapping [
+            a sswap:Subject, cb:CottageSearchRequest ;
+
+            cb:bookerName "Aku Ankka" ;
+            cb:people "5"^^xsd:integer ;
+            cb:bedrooms "2"^^xsd:integer ;
+            cb:maxLakeDistance "567"^^xsd:integer ;
+            cb:city "Jyväskylä" ;
+            cb:maxCityDistance "6789"^^xsd:integer ;
+            cb:days "7"^^xsd:integer ;
+            cb:preferredStartDate "2027-06-20"^^xsd:date ;
+            cb:maxShift "3"^^xsd:integer ;
+
+            sswap:mapsTo [
+                a sswap:Object, cb:CottageSearchResponse
+            ]
+        ]
+    ] .

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Search cottage booking suggestions through an SSWAP Mediator service.">
+    <title>Cottage Booking — Mediator</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="./" aria-label="Cottage Booking home">
+                <span class="brand-mark" aria-hidden="true">⌂</span>
+                <span>Cottage Booking</span>
+            </a>
+            <span class="header-note">SSWAP Mediator</span>
+        </div>
+    </header>
+
+    <main class="page-shell">
+        <section class="intro" aria-labelledby="page-title">
+            <h1 id="page-title">Find your cottage stay</h1>
+            <p class="intro-copy">Enter your booking requirements.</p>
+        </section>
+
+        <section class="panel search-panel" aria-labelledby="search-title">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">Your requirements</p>
+                    <h2 id="search-title">Booking search</h2>
+                </div>
+                <span class="step-label">9 booking inputs</span>
+            </div>
+
+            <form id="search-form" action="api/search" method="post" accept-charset="UTF-8">
+                <div class="form-grid">
+                    <div class="field field-wide">
+                        <label for="serviceUrl">Remote SSWAP service URL</label>
+                        <input id="serviceUrl" name="serviceUrl" type="url"
+                               value="http://localhost:8080/cottage-booking-sswap/CottageBookingService"
+                               placeholder="http://host:port/application/CottageBookingService" required>
+                        <small>The Mediator server uses this endpoint for the RDG GET and RIG POST requests.</small>
+                        <div class="preset-row" role="group" aria-label="Service presets">
+                            <span>Quick select:</span>
+                            <button type="button" class="chip" data-preset="own">Our Cottage booking service</button>
+                            <button type="button" class="chip" data-preset="g05">Group 05 (fake service)</button>
+                            <button type="button" class="chip" data-preset="g06">Group 06 (fake service)</button>
+                        </div>
+                    </div>
+
+                    <div class="field field-wide">
+                        <label for="ontologyUrls">Remote ontology URL(s) <span class="optional">optional</span></label>
+                        <textarea id="ontologyUrls" name="ontologyUrls" rows="2"
+                                  placeholder="One URL per line, e.g. http://localhost:8080/fake-cottage-service/onto/group06/cottageServiceOntology.owl"></textarea>
+                        <small>Used by the ontology alignment module when the remote RDG does not describe its properties
+                            (owl:imports and class namespaces are also followed automatically).</small>
+                    </div>
+
+                    <div class="field">
+                        <label for="bookerName">Booker name</label>
+                        <input id="bookerName" name="bookerName" type="text" value="Yasmin Ebrahimi"
+                               autocomplete="name" maxlength="200" required>
+                    </div>
+                    <div class="field">
+                        <label for="requiredCity">Nearest city</label>
+                        <input id="requiredCity" name="requiredCity" type="text" value="Savonlinna"
+                               maxlength="120" required>
+                    </div>
+                    <div class="field">
+                        <label for="requiredPlaces">Required places (people)</label>
+                        <input id="requiredPlaces" name="requiredPlaces" type="number" min="1" step="1" value="4" required>
+                    </div>
+                    <div class="field">
+                        <label for="requiredBedrooms">Required bedrooms</label>
+                        <input id="requiredBedrooms" name="requiredBedrooms" type="number" min="1" step="1" value="2" required>
+                    </div>
+                    <div class="field">
+                        <label for="maxDistanceFromLake">Maximum distance from lake (metres)</label>
+                        <input id="maxDistanceFromLake" name="maxDistanceFromLake" type="number" min="0" step="1" value="50" required>
+                    </div>
+                    <div class="field">
+                        <label for="maxDistanceToCity">Maximum distance to city (km)</label>
+                        <input id="maxDistanceToCity" name="maxDistanceToCity" type="number" min="0" step="1" value="10" required>
+                    </div>
+                    <div class="field">
+                        <label for="requiredDays">Required days</label>
+                        <input id="requiredDays" name="requiredDays" type="number" min="1" max="365" step="1" value="3" required>
+                    </div>
+                    <div class="field">
+                        <label for="startingDay">Preferred starting day</label>
+                        <input id="startingDay" name="startingDay" type="text" inputmode="numeric"
+                               pattern="[0-9]{2}\.[0-9]{2}\.[0-9]{4}" value="15.12.2026"
+                               placeholder="dd.mm.yyyy" aria-describedby="date-help" required>
+                        <small id="date-help">Use the format dd.mm.yyyy, for example 15.12.2026.</small>
+                    </div>
+                    <div class="field">
+                        <label for="maxStartShift">Maximum start-date shift (± days)</label>
+                        <input id="maxStartShift" name="maxStartShift" type="number" min="0" max="365" step="1" value="1" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="button button-secondary" type="button" id="reset-alignment-button"
+                            title="Forget the saved alignment for this service URL">Reset alignment</button>
+                    <button class="button button-secondary" type="reset" id="reset-button">Reset values</button>
+                    <button class="button button-primary" type="submit" id="search-button">
+                        <span class="button-label">Search cottages</span>
+                        <span class="button-arrow" aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <div id="status-message" class="status-message" role="status" aria-live="polite" hidden></div>
+
+        <section id="results-section" class="results-section" aria-labelledby="results-title" hidden>
+            <div class="results-heading">
+                <div>
+                    <p class="eyebrow">SSWAP response</p>
+                    <h2 id="results-title">Booking suggestions</h2>
+                </div>
+                <span id="result-count" class="result-count"></span>
+            </div>
+            <p id="result-summary" class="result-summary"></p>
+            <p id="alignment-summary" class="alignment-summary" hidden></p>
+            <div id="suggestions-list" class="suggestions-grid"></div>
+        </section>
+
+        <dialog id="alignment-dialog" class="alignment-dialog" aria-labelledby="alignment-title">
+            <form method="dialog" id="alignment-form">
+                <div class="dialog-head">
+                    <div>
+                        <p class="eyebrow" id="alignment-stage">Ontology alignment</p>
+                        <h2 id="alignment-title">Confirm the ontology alignment</h2>
+                    </div>
+                    <span class="step-label" id="alignment-count"></span>
+                </div>
+                <p class="dialog-intro" id="alignment-intro"></p>
+                <dl class="alignment-meta" id="alignment-meta"></dl>
+                <div class="threshold-row">
+                    <label for="alignment-threshold">Confidence threshold</label>
+                    <input id="alignment-threshold" type="number" min="0" max="1" step="0.05" value="0.70">
+                    <span class="legend"><span class="badge ok">≥ threshold: proposed automatically</span>
+                        <span class="badge low">&lt; threshold: choose manually</span></span>
+                </div>
+                <div class="table-wrap">
+                    <table class="alignment-table">
+                        <thead>
+                            <tr><th>Our term (booking.owl)</th><th>Remote term</th><th>Confidence</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="alignment-rows"></tbody>
+                    </table>
+                </div>
+                <p class="dialog-warning" id="alignment-warning" hidden></p>
+                <div class="form-actions">
+                    <button class="button button-secondary" type="button" id="alignment-cancel">Cancel</button>
+                    <button class="button button-primary" type="submit" id="alignment-save">
+                        <span class="button-label">Confirm &amp; save alignment</span>
+                        <span class="button-arrow" aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </form>
+        </dialog>
+
+        <footer class="page-footer">
+            <p>Cottage Booking Mediator · TIES-4520</p>
+        </footer>
+    </main>
+</body>
+</html>

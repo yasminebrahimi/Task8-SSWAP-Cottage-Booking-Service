@@ -1,0 +1,30 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix sswap: <http://sswapmeet.sswap.info/sswap/> .
+@prefix cb:    <http://jyu.fi/ties4520/cottage#> .
+@prefix svc:   <http://jyu.fi/ties4520/cottage-service#> .
+
+# Resource Description Graph (RDG) for the Task 7 Cottage Booking service.
+# Planned endpoint: GET returns this graph; POST accepts an RIG.
+<http://localhost:8080/cottage-booking/sswap/cottage-booking>
+    a sswap:Resource ;
+    sswap:name "Cottage Booking Service" ;
+    sswap:oneLineDescription "Finds cottage booking suggestions that satisfy capacity, bedroom, location, distance and date requirements." ;
+    sswap:providedBy <http://localhost:8080/cottage-booking/sswap/provider> ;
+    sswap:operatesOn [
+        a sswap:Graph ;
+        sswap:hasMapping [
+            a sswap:Subject ;
+            rdf:type svc:CottageSearchRequest ;
+            sswap:mapsTo [
+                a sswap:Object ;
+                rdf:type svc:CottageSearchResponse
+            ]
+        ]
+    ] .
+
+<http://localhost:8080/cottage-booking/sswap/provider>
+    a sswap:Provider ;
+    sswap:name "TIES 4520 Cottage Booking project team" .

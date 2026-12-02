@@ -1,0 +1,32 @@
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix sswap: <http://sswapmeet.sswap.info/sswap/> .
+@prefix svc:   <http://jyu.fi/ties4520/cottage-service#> .
+
+# Example Resource Invocation Graph (RIG).
+# The values follow the Task 6 form and Java backend field names.
+<http://localhost:8080/cottage-booking/sswap/cottage-booking>
+    a sswap:Resource ;
+    sswap:providedBy <http://localhost:8080/cottage-booking/sswap/provider> ;
+    sswap:operatesOn [
+        a sswap:Graph ;
+        sswap:hasMapping [
+            a sswap:Subject, svc:CottageSearchRequest ;
+            svc:bookerName "Alex" ;
+            svc:people "2"^^xsd:positiveInteger ;
+            svc:requiredBedrooms "1"^^xsd:positiveInteger ;
+            svc:maxLakeDistance "1000"^^xsd:nonNegativeInteger ;
+            svc:city "Jyväskylä" ;
+            svc:maxCityDistance "100"^^xsd:nonNegativeInteger ;
+            svc:days "3"^^xsd:positiveInteger ;
+            svc:startDate "20.06.2027" ;
+            svc:shiftDays "2"^^xsd:nonNegativeInteger ;
+            sswap:mapsTo [
+                a sswap:Object, svc:CottageSearchResponse
+            ]
+        ]
+    ] .
+
+<http://localhost:8080/cottage-booking/sswap/provider>
+    a sswap:Provider ;
+    sswap:name "TIES 4520 Cottage Booking project team" .

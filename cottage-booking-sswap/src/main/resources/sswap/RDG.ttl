@@ -1,0 +1,46 @@
+@prefix sswap: <http://sswapmeet.sswap.info/sswap/> .
+@prefix b:     <http://localhost:8080/cottage-booking-sswap/onto/booking.owl#> .
+@prefix rdf:   <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+@prefix svc:   <http://localhost:8080/cottage-booking-sswap/> .
+
+# RDG: returned on GET http://localhost:8080/cottage-booking-sswap/CottageBookingService
+svc:provider a sswap:Provider ;
+    sswap:name "TIES4520 Cottage booking team" ;
+    sswap:oneLineDescription "Provider of the Cottage booking SSWAP service." ;
+    sswap:providesResource svc:CottageBookingService .
+
+svc:CottageBookingService a sswap:Resource ;
+    sswap:name "Cottage booking service" ;
+    sswap:oneLineDescription "Returns booking suggestions for cottages that meet the request requirements." ;
+    sswap:providedBy svc:provider ;
+    sswap:operatesOn [
+        a sswap:Graph ;
+        sswap:hasMapping [
+            a sswap:Subject , b:BookingRequest ;
+            b:bookerName "" ;
+            b:requiredPlaces "0"^^xsd:integer ;
+            b:requiredBedrooms "0"^^xsd:integer ;
+            b:maxDistanceFromLake "0"^^xsd:integer ;
+            b:requiredCity "" ;
+            b:maxDistanceToCity "0"^^xsd:integer ;
+            b:requiredDays "0"^^xsd:integer ;
+            b:startingDay "" ;
+            b:maxStartShift "0"^^xsd:integer ;
+            sswap:mapsTo [
+                a sswap:Object , b:BookingSuggestion ;
+                b:bookerName "" ;
+                b:bookingNumber "" ;
+                b:cottageAddress "" ;
+                b:cottageImage ""^^xsd:anyURI ;
+                b:actualCapacity "0"^^xsd:integer ;
+                b:actualBedrooms "0"^^xsd:integer ;
+                b:actualDistanceFromLake "0"^^xsd:integer ;
+                b:nearestCityName "" ;
+                b:actualDistanceToCity "0"^^xsd:integer ;
+                b:bookingStart "" ;
+                b:bookingEnd "" ;
+                b:suggestedCottage []
+            ]
+        ]
+    ] .

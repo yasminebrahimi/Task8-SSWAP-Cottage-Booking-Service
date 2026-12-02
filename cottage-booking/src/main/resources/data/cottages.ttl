@@ -1,0 +1,164 @@
+@prefix : <http://localhost:8080/cottage-booking/onto/cottage.owl#> .
+@prefix cd: <http://localhost:8080/cottage-booking/data/cottages.ttl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+
+# This dataset uses the vocabulary defined in the deployed OWL ontology.
+# Class/property IRIs use cottage.owl#; instance IRIs use cottages.ttl#.
+
+<http://localhost:8080/cottage-booking/data/cottages.ttl> a owl:Ontology ;
+    owl:imports <http://localhost:8080/cottage-booking/onto/cottage.owl> .
+
+# Cottage database for the "Cottage booking" service (7 cottages).
+# All cottages, addresses and booked periods are fictional example data.
+# Distances: lake in meters, city in kilometers. Periods include start and end day.
+# Image URLs are placeholders: replace them with real cottage photos.
+
+#  Cities
+
+cd:Savonlinna a :City ; :cityName "Savonlinna" .
+cd:Utajärvi a :City ; :cityName "Utajärvi" .
+cd:Joensuu a :City ; :cityName "Joensuu" .
+cd:Suomussalmi a :City ; :cityName "Suomussalmi" .
+cd:Kuopio a :City ; :cityName "Kuopio" .
+cd:Nuutilanmäki a :City ; :cityName "Nuutilanmäki" .
+cd:Jyväskylä a :City ; :cityName "Jyväskylä" .
+
+# Cottages
+
+# 1
+cd:Cottage1 a :Cottage ;
+    :cottageName "Koskelan Huvila" ;
+    :hasAddress "Kuokkalantie 1160, 58170 Enonkoski, Finland" ;
+    :hasImage "http://localhost:8080/cottage-booking/images/cottage1.jpg"^^xsd:anyURI ;
+    :hasCapacity 4 ;
+    :hasBedrooms 2 ;
+    :distanceFromLake 30 ;
+    :nearestCity cd:Savonlinna ;
+    :distanceToCity 6 ;
+    :hasBookedPeriod
+        cd:Cottage1Booking1 ,
+        cd:Cottage1Booking2 . 
+
+# 2
+cd:Cottage2 a :Cottage ;
+    :cottageName "Rokua Geopark" ;
+    :hasAddress "Valtatie 17, 91500 Muhos, Finland" ;
+    :hasImage "http://localhost:8080/cottage-booking/images/cottage2.jpg"^^xsd:anyURI ;
+    :hasCapacity 6 ;
+    :hasBedrooms 3 ;
+    :distanceFromLake 10 ;
+    :nearestCity cd:Utajärvi ;
+    :distanceToCity 18 ;
+    :hasBookedPeriod
+        cd:Cottage2Booking1 ,
+        cd:Cottage2Booking2 .
+
+# 3
+cd:Cottage3 a :Cottage ;
+    :cottageName "Lieksa Cottage" ;
+    :hasAddress "Lieksankatu 2, 81720 Lieksa, Finland" ;
+    :hasImage "http://localhost:8080/cottage-booking/images/cottage3.jpg"^^xsd:anyURI ;
+    :hasCapacity 2 ;
+    :hasBedrooms 1 ;
+    :distanceFromLake 10 ;
+    :nearestCity cd:Joensuu ;
+    :distanceToCity 80 .
+
+# 4
+cd:Cottage4 a :Cottage ;
+    :cottageName "Oraviniemen Aarre" ;
+    :hasAddress "Oraviniementie 20, 89900 Suomussalmi, Finland" ;
+    :hasImage "http://localhost:8080/cottage-booking/images/cottage4.jpg"^^xsd:anyURI ;
+    :hasCapacity 8 ;
+    :hasBedrooms 4 ;
+    :distanceFromLake 25 ;
+    :nearestCity cd:Suomussalmi ;
+    :distanceToCity 20 ;
+    :hasBookedPeriod
+        cd:Cottage4Booking1 .
+
+# 5
+cd:Cottage5 a :Cottage ;
+    :cottageName "Villa Juurus" ;
+    :hasAddress "Pelonniemientie 30, 98500 Pellonniemi, Finland " ;
+    :hasImage "http://localhost:8080/cottage-booking/images/cottage5.jpg"^^xsd:anyURI ;
+    :hasCapacity 5 ;
+    :hasBedrooms 2 ;
+    :distanceFromLake 10 ;
+    :nearestCity cd:Kuopio ;
+    :distanceToCity 35 ;
+    :hasBookedPeriod
+        cd:Cottage5Booking1 ,
+        cd:Cottage5Booking2 .
+
+# 6
+cd:Cottage6 a :Cottage ;
+    :cottageName "Villa Rautjärvi" ;
+    :hasAddress "Syväsalmentie 67, 51760 Nuutilanmäki, Finland" ;
+    :hasImage "http://localhost:8080/cottage-booking/images/cottage6.jpg"^^xsd:anyURI ;
+    :hasCapacity 10 ;
+    :hasBedrooms 5 ;
+    :distanceFromLake 50 ;
+    :nearestCity cd:Nuutilanmäki ;
+    :distanceToCity 22 ;
+    :hasBookedPeriod
+        cd:Cottage6Booking1 .
+
+# 7
+cd:Cottage7 a :Cottage ;
+    :cottageName "Luxury Cottage" ;
+    :hasAddress "Koskenniskantie 24, 40800 Jyväskylä, Finland" ;
+    :hasImage "http://localhost:8080/cottage-booking/images/cottage7.jpg"^^xsd:anyURI ;
+    :hasCapacity 3 ;
+    :hasBedrooms 1 ;
+    :distanceFromLake 20 ;
+    :nearestCity cd:Jyväskylä ;
+    :distanceToCity 15 ;
+    :hasBookedPeriod
+        cd:Cottage7Booking1 ,
+        cd:Cottage7Booking2 .
+
+# Named booked periods
+
+cd:Cottage1Booking1 a owl:NamedIndividual, :BookedPeriod ;
+    :periodStart "2026-12-20"^^xsd:date ;
+    :periodEnd "2026-12-27"^^xsd:date .
+
+cd:Cottage1Booking2 a owl:NamedIndividual, :BookedPeriod ;
+    :periodStart "2027-01-10"^^xsd:date ;
+    :periodEnd "2027-01-14"^^xsd:date .
+
+cd:Cottage2Booking1 a owl:NamedIndividual, :BookedPeriod ;
+    :periodStart "2026-11-20"^^xsd:date ;
+    :periodEnd "2026-11-23"^^xsd:date .
+
+cd:Cottage2Booking2 a owl:NamedIndividual, :BookedPeriod ;
+    :periodStart "2026-12-28"^^xsd:date ;
+    :periodEnd "2027-01-03"^^xsd:date .
+
+cd:Cottage4Booking1 a owl:NamedIndividual, :BookedPeriod ;
+    :periodStart "2026-12-15"^^xsd:date ;
+    :periodEnd "2026-12-31"^^xsd:date .
+
+cd:Cottage5Booking1 a owl:NamedIndividual, :BookedPeriod ;
+    :periodStart "2026-11-10"^^xsd:date ;
+    :periodEnd "2026-11-17"^^xsd:date .
+
+cd:Cottage5Booking2 a owl:NamedIndividual, :BookedPeriod ;
+    :periodStart "2027-02-01"^^xsd:date ;
+    :periodEnd "2027-02-07"^^xsd:date .
+
+cd:Cottage6Booking1 a owl:NamedIndividual, :BookedPeriod ;
+    :periodStart "2026-12-23"^^xsd:date ;
+    :periodEnd "2027-01-02"^^xsd:date .
+
+cd:Cottage7Booking1 a owl:NamedIndividual, :BookedPeriod ;
+    :periodStart "2026-11-05"^^xsd:date ;
+    :periodEnd "2026-11-30"^^xsd:date .
+
+cd:Cottage7Booking2 a owl:NamedIndividual, :BookedPeriod ;
+    :periodStart "2026-12-10"^^xsd:date ;
+    :periodEnd "2026-12-12"^^xsd:date .

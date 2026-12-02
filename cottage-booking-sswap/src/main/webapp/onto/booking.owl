@@ -1,0 +1,51 @@
+@prefix :     <http://localhost:8080/cottage-booking-sswap/onto/booking.owl#> .
+@prefix c:    <http://localhost:8080/cottage-booking/onto/cottage.owl#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Request/response ontology for the SSWAP "Cottage booking" service (Task 7).
+# Cottage descriptions use cottage.owl; search request and response use these concepts.
+
+<http://localhost:8080/cottage-booking-sswap/onto/booking.owl> a owl:Ontology ;
+    rdfs:label "Cottage booking request/response ontology"@en ;
+    owl:imports <http://localhost:8080/cottage-booking/onto/cottage.owl> .
+
+# ---------- Classes ----------
+
+:BookingRequest a owl:Class ;
+    rdfs:label "Booking request"@en ;
+    rdfs:comment "Input of the service (sswap:Subject): the booker's requirements."@en .
+
+:BookingSuggestion a owl:Class ;
+    rdfs:label "Booking suggestion"@en ;
+    rdfs:comment "Output of the service (sswap:Object): one possible booking."@en .
+
+# ---------- Input properties (domain BookingRequest) ----------
+:bookerName a owl:DatatypeProperty ; rdfs:domain [ a owl:Class ; owl:unionOf ( :BookingRequest :BookingSuggestion ) ] ; rdfs:range xsd:string ;
+    rdfs:comment "Name of the booker (used in request and suggestion)."@en .
+:requiredPlaces       a owl:DatatypeProperty ; rdfs:domain :BookingRequest ; rdfs:range xsd:integer .
+:requiredBedrooms     a owl:DatatypeProperty ; rdfs:domain :BookingRequest ; rdfs:range xsd:integer .
+:maxDistanceFromLake  a owl:DatatypeProperty ; rdfs:domain :BookingRequest ; rdfs:range xsd:integer ;
+    rdfs:comment "Meters."@en .
+:requiredCity         a owl:DatatypeProperty ; rdfs:domain :BookingRequest ; rdfs:range xsd:string .
+:maxDistanceToCity    a owl:DatatypeProperty ; rdfs:domain :BookingRequest ; rdfs:range xsd:integer ;
+    rdfs:comment "Kilometers."@en .
+:requiredDays         a owl:DatatypeProperty ; rdfs:domain :BookingRequest ; rdfs:range xsd:integer .
+:startingDay          a owl:DatatypeProperty ; rdfs:domain :BookingRequest ; rdfs:range xsd:string ;
+    rdfs:comment "dd.mm.yyyy"@en .
+:maxStartShift        a owl:DatatypeProperty ; rdfs:domain :BookingRequest ; rdfs:range xsd:integer ;
+    rdfs:comment "Max possible shift of the starting day, +/- n days."@en .
+
+# ---------- Output properties (domain BookingSuggestion) ----------
+:bookingNumber        a owl:DatatypeProperty ; rdfs:domain :BookingSuggestion ; rdfs:range xsd:string .
+:cottageAddress       a owl:DatatypeProperty ; rdfs:domain :BookingSuggestion ; rdfs:range xsd:string .
+:cottageImage         a owl:DatatypeProperty ; rdfs:domain :BookingSuggestion ; rdfs:range xsd:anyURI .
+:actualCapacity       a owl:DatatypeProperty ; rdfs:domain :BookingSuggestion ; rdfs:range xsd:integer .
+:actualBedrooms       a owl:DatatypeProperty ; rdfs:domain :BookingSuggestion ; rdfs:range xsd:integer .
+:actualDistanceFromLake a owl:DatatypeProperty ; rdfs:domain :BookingSuggestion ; rdfs:range xsd:integer .
+:nearestCityName      a owl:DatatypeProperty ; rdfs:domain :BookingSuggestion ; rdfs:range xsd:string .
+:actualDistanceToCity a owl:DatatypeProperty ; rdfs:domain :BookingSuggestion ; rdfs:range xsd:integer .
+:bookingStart         a owl:DatatypeProperty ; rdfs:domain :BookingSuggestion ; rdfs:range xsd:string .
+:bookingEnd           a owl:DatatypeProperty ; rdfs:domain :BookingSuggestion ; rdfs:range xsd:string .
+:suggestedCottage     a owl:ObjectProperty   ; rdfs:domain :BookingSuggestion ; rdfs:range c:Cottage .
